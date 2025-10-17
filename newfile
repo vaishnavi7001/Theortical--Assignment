@@ -1,0 +1,190 @@
+Module 1 Assignment 1 - .NET Framework using C#
+1. Explain the .NET Framework Architecture
+
+The .NET Framework architecture consists of several key components:
+- **CLR (Common Language Runtime):** It is the execution engine that manages memory, handles exceptions, and executes code.
+- **FCL (Framework Class Library):** A collection of reusable classes, interfaces, and APIs for file handling, data access, collections, etc.
+- **Application Domains:** These isolate applications for security and reliability, allowing multiple apps to run in the same process safely.
+Overall, .NET provides a managed environment for building secure, scalable, and reliable applications.
+
+2. Key .NET Runtime Concepts: CLR, CTS, and CLS
+
+- **CLR:** Executes code and provides services such as garbage collection and exception handling.
+- **CTS (Common Type System):** Defines how data types are declared and used across different languages.
+- **CLS (Common Language Specification):** A set of rules that ensures language interoperability.
+Together, these make sure all .NET languages can work together seamlessly.
+
+3. Assemblies in .NET Framework
+
+Assemblies are the building blocks of .NET applications. They contain compiled code and metadata.
+Example: In a large application, a **UserInterface.dll**, **BusinessLogic.dll**, and **DataAccess.dll** can be created to organize and deploy code efficiently.
+
+4. Namespaces in .NET Framework
+
+Namespaces are used to organize classes and avoid naming conflicts.
+Example:
+
+
+using System;
+namespace ProjectA {
+  class Hello { public void Display() { Console.WriteLine("Hello from ProjectA"); } }
+}
+namespace ProjectB {
+  class Hello { public void Display() { Console.WriteLine("Hello from ProjectB"); } }
+}
+
+5. Primitive Types vs Reference Types
+
+- **Primitive Types:** Store actual values (e.g., int, float, bool).
+- **Reference Types:** Store references to memory locations (e.g., string, class, array).
+
+6. Value Types vs Reference Types
+
+- **Value Types:** Stored in stack (int, float, struct).
+- **Reference Types:** Stored in heap (class, string, array).
+Example:
+
+
+int a = 10; // Value type
+int b = a;
+b = 20; // 'a' remains 10
+
+class Sample { public int num; }
+Sample s1 = new Sample();
+Sample s2 = s1;
+s2.num = 30; // affects s1.num too
+
+7. Implicit and Explicit Type Conversion
+
+Example Program:
+
+
+int a = 5;
+double b = a; // Implicit conversion (int → double)
+double c = 9.8;
+int d = (int)c; // Explicit conversion (double → int)
+
+8. Program to Check Positive, Negative or Zero
+
+int num = 0;
+if (num > 0) Console.WriteLine("Positive");
+else if (num < 0) Console.WriteLine("Negative");
+else Console.WriteLine("Zero");
+
+9. Switch-Case Example for Weekdays
+
+int day = 3;
+switch(day) {
+  case 1: Console.WriteLine("Monday"); break;
+  case 2: Console.WriteLine("Tuesday"); break;
+  case 3: Console.WriteLine("Wednesday"); break;
+  case 4: Console.WriteLine("Thursday"); break;
+  case 5: Console.WriteLine("Friday"); break;
+  default: Console.WriteLine("Invalid"); break;
+}
+
+10. Nested If-Else and Switch Example
+
+int num = 12;
+if (num % 2 == 0) Console.WriteLine("Even");
+else Console.WriteLine("Odd");
+
+switch(num) {
+  case <=10: Console.WriteLine("Range: 0-10"); break;
+  case <=20: Console.WriteLine("Range: 11-20"); break;
+  default: Console.WriteLine("Above 20"); break;
+}
+
+11. Fibonacci Series using For Loop
+
+int n1 = 0, n2 = 1, n3, i, num = 10;
+Console.Write(n1 + " " + n2 + " ");
+for (i = 2; i < num; ++i) {
+  n3 = n1 + n2;
+  Console.Write(n3 + " ");
+  n1 = n2;
+  n2 = n3;
+}
+
+12. While vs Do-While Loops
+
+- **While Loop:** Condition checked before execution.
+- **Do-While Loop:** Executes at least once before checking condition.
+Example:
+
+
+// While
+int i = 0;
+while (i < 5) { Console.WriteLine(i); i++; }
+
+// Do-While
+int j = 0;
+do { Console.WriteLine(j); j++; } while (j < 5);
+
+13. Pyramid Pattern using Nested Loops
+
+for (int i = 1; i <= 5; i++) {
+  for (int j = 1; j <= 5 - i; j++) Console.Write(" ");
+  for (int k = 1; k <= (2 * i - 1); k++) Console.Write("*");
+  Console.WriteLine();
+}
+
+14. OOP Concepts: Encapsulation, Inheritance, Polymorphism, Abstraction
+
+- **Encapsulation:** Wrapping data and methods in a class.
+- **Inheritance:** Deriving new classes from existing ones.
+- **Polymorphism:** Same method behaves differently in different classes.
+- **Abstraction:** Hiding internal details and showing only functionality.
+
+15. Constructors and Destructors in C#
+
+class Demo {
+  public Demo() { Console.WriteLine("Constructor called"); }
+  ~Demo() { Console.WriteLine("Destructor called"); }
+}
+
+16. Access Modifiers in C#
+
+public class Test {
+  public void PublicMethod() { }
+  private void PrivateMethod() { }
+  protected void ProtectedMethod() { }
+  internal void InternalMethod() { }
+}
+
+17. Inheritance Example
+
+class Vehicle { public void Start() { Console.WriteLine("Vehicle started"); } }
+class Car : Vehicle { public void Drive() { Console.WriteLine("Car driving"); } }
+class Bike : Vehicle { public void Ride() { Console.WriteLine("Bike riding"); } }
+
+18. Try-Catch-Finally Example
+
+try {
+  int x = 10, y = 0;
+  int z = x / y;
+} catch (DivideByZeroException e) {
+  Console.WriteLine("Cannot divide by zero");
+} finally {
+  Console.WriteLine("Finally block always executes");
+}
+
+19. Custom Exception Example
+
+class MyException : Exception {
+  public MyException(string message) : base(message) { }
+}
+try {
+  throw new MyException("Custom Error Occurred");
+} catch (MyException ex) {
+  Console.WriteLine(ex.Message);
+}
+
+20. Advantages of Exception Handling
+
+Exception handling improves robustness by:
+- Preventing program crashes.
+- Allowing graceful error messages.
+- Making debugging and maintenance easier.
+
+created by Vaishnavi Saxena (42) Sec-D
